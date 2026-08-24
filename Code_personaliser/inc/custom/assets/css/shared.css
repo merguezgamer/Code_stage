@@ -1,0 +1,1280 @@
+/* ================================================
+   SHARED STYLES - Greeting & Weather
+   ================================================ */
+
+.greeting-simple {
+  padding: 24px 30px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border-radius: 20px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.greeting-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 250px;
+}
+
+.greeting-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1e3c72;
+  margin-bottom: 2px;
+  letter-spacing: -0.5px;
+}
+
+.greeting-date {
+  font-size: 15px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.greeting-saint {
+  font-size: 14px;
+  color: #4b5563;
+  margin-top: 4px;
+  padding: 8px 14px;
+  background: rgba(30, 60, 114, 0.05);
+  border-radius: 8px;
+  display: inline-block;
+  width: fit-content;
+}
+
+/* Weather Display */
+/* Weather Display */
+.greeting-weather {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: #374151;
+  margin-top: 0 !important;
+  padding-top: 0;
+  border-top: none;
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+  padding-left: 20px;
+  min-width: 250px;
+}
+
+.weather-current {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.weather-icon {
+  font-size: 24px;
+}
+
+.weather-temp {
+  font-weight: 700;
+  font-size: 18px;
+  color: #1e3c72;
+}
+
+.weather-text {
+  color: #6b7280;
+}
+
+/* Weather Hourly Forecast Slider */
+.weather-forecast-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 200px;
+  /* Moins de prévisions à la fois (environ 3) */
+  margin-top: 4px;
+  padding: 0 16px;
+  /* Ajoute du dégagement pour éviter que les flèches se superposent aux prévisions */
+  box-sizing: border-box;
+}
+
+.weather-forecast-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  /* Hide scrollbar for Firefox */
+  padding: 4px 2px;
+  width: 100%;
+}
+
+.weather-forecast-list::-webkit-scrollbar {
+  display: none;
+  /* Hide scrollbar for Chrome, Safari, and Opera */
+}
+
+.forecast-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(30, 60, 114, 0.04);
+  border-radius: 8px;
+  padding: 5px 8px;
+  min-width: 48px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.forecast-item:hover {
+  background: rgba(30, 60, 114, 0.08);
+  transform: translateY(-1px);
+}
+
+.forecast-hour {
+  font-size: 10px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+.forecast-icon {
+  font-size: 16px;
+  margin: 1px 0;
+}
+
+.forecast-temp {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1e3c72;
+}
+
+.forecast-nav-btn,
+.forecast-nav-btn:focus,
+.forecast-nav-btn:active,
+.forecast-nav-btn:focus-visible {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  width: auto;
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  color: #1e3c72 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  user-select: none;
+  transition: all 0.2s ease;
+  padding: 4px;
+}
+
+.forecast-nav-btn:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #3caadd !important;
+  transform: translateY(-50%) scale(1.25);
+  box-shadow: none !important;
+}
+
+.prev-btn {
+  left: -2px;
+}
+
+.next-btn {
+  right: -2px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .weather-forecast-wrapper {
+    display: none !important;
+  }
+
+  .greeting-weather {
+    min-width: auto;
+  }
+
+  .greeting-name {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  .greeting-name {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .greeting-name {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .greeting-simple {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .greeting-weather {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding-top: 14px;
+    margin-top: 10px !important;
+    width: 100%;
+  }
+
+  .greeting-name {
+    font-size: 1.15rem;
+  }
+}
+
+/* ===========================
+
+Menu Item 246 - Custom Styles 
+
+===============================*/
+#menu-item-246 a {
+  color: white !important;
+}
+
+#menu-item-246 a:hover {
+  color: #1e3c72 !important;
+}
+
+/* Header Alignment - Logo and Title on the left edge */
+@media (min-width: 922px) {
+  .ast-builder-layout-element.ast-logo-title-inline .site-logo-img {
+    margin-right: 0;
+  }
+
+  .ast-builder-layout-element:not(.ast-builder-menu) {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .ast-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .site-header .ast-container,
+  header.site-header .ast-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   HOMEPAGE COLUMN LAYOUT OVERRIDE (25% / 75%)
+   ========================================================================== */
+
+/* 
+ * Force columns to 25% and 75% on desktop.
+ * Targets the main columns block on the homepage, including the classes 
+ * entered by the user (handling the literal dot/comma syntax in DOM).
+ */
+@media (min-width: 769px) {
+  /* Target homepage columns or columns with the custom class typo */
+  body.home .wp-block-columns.alignfull,
+  .\.colonne\, {
+    display: flex !important;
+  }
+
+  /* First column (left sidebar) -> 25% */
+  body.home .wp-block-columns.alignfull > .wp-block-column:first-child,
+  .\.colonne\, > .wp-block-column:first-child,
+  .colonne > .wp-block-column:first-child {
+    flex-basis: 25% !important;
+    max-width: 25% !important;
+  }
+
+  /* Second column (main content) -> 75% */
+  body.home .wp-block-columns.alignfull > .wp-block-column:last-child,
+  .\.colonne\, > .wp-block-column:last-child,
+  .colonne2 > .wp-block-column:last-child,
+  .colonne-2 > .wp-block-column:last-child {
+    flex-basis: 75% !important;
+    max-width: 75% !important;
+  }
+}
+
+/* Responsive adjustment for tablets/mobiles */
+@media (max-width: 768px) {
+  body.home .wp-block-columns.alignfull,
+  .\.colonne\, {
+    flex-direction: column !important;
+  }
+
+  body.home .wp-block-columns.alignfull > .wp-block-column,
+  .\.colonne\, > .wp-block-column {
+    flex-basis: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ===================================================
+   SOFTWARE GRID - CUSTOM STYLES (FIX GLOBAL TEXT)
+====================================================== */
+
+/* ===== CONTENEUR PRINCIPAL ===== */
+.software-container {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ===== GRID PRINCIPALE ===== */
+.software-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(60px, auto);
+  gap: 8px;
+  width: 100%;
+}
+
+/* ===== CARTE LOGICIEL (BASE GRILLE + DROPDOWN) ===== */
+.software-card,
+.dropdown-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 6px 8px;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+  overflow: hidden;
+  box-sizing: border-box;
+  
+  /* ⚡ ANTI-DEBORDEMENT CRITIQUE : Force la carte à respecter les 50% du grid */
+  min-width: 0; 
+  width: 100%;
+}
+
+.software-card:hover,
+.dropdown-menu a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== LOGO CLASSIQUE (AVEC TEXTE À CÔTÉ) ===== */
+.software-card:not(.only-logo) img,
+.dropdown-menu a:not(.only-logo) img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0; /* ⚡ Empêche le logo de s'écraser quand le texte prend de la place */
+}
+
+/* ===== LOGO SEUL (SANS TEXTE) ===== */
+.software-card.only-logo,
+.dropdown-menu a.only-logo {
+  justify-content: center;
+  padding: 6px;
+}
+
+.software-card.only-logo img,
+.dropdown-menu a.only-logo img {
+  width: 100%;
+  height: auto;
+  max-width: 90%;
+  max-height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.software-card.only-logo:hover img,
+.dropdown-menu a.only-logo:hover img {
+  transform: scale(1.05);
+}
+
+.software-card span,
+.dropdown-menu a span {
+  font-family: "Brandon Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* ⚡ POLICE RESPONSIVE ET FLUIDE : 
+     Elle s'adapte entre 10px minimum et 13px maximum selon la taille de l'écran */
+  font-size: 9px;
+  font-weight: 600;
+  color: #1e3c72;
+  line-height: 1.2;
+  text-align: center;
+  /* Sécurité anti-débordement (Tronque proprement avec "..." si le nom est ultra long) */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  
+  /* Gestion de l'espace Flexbox */
+  display: inline-block;
+  vertical-align: middle;
+  flex-grow: 1; 
+  width: 0;             /* Force le calcul de la taille sur l'espace restant */
+  min-width: 0;         /* Sécurité Flexbox */
+}
+.software-card,
+.dropdown-menu a {
+  /* ... tes autres styles ... */
+  gap: 6px;         /* Espace réduit entre le logo et le texte */
+  padding: 6px 6px; /* Moins de marge interne pour laisser le texte respirer */
+}
+/* ===== MENU DÉROULANT PERSONNALISÉ (STYLE GRILLE) ===== */
+.dropdown {
+  position: relative;
+  width: 100%;
+}
+
+/* Pont invisible pour éviter la fermeture au survol */
+.dropdown::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: transparent;
+  display: none;
+  z-index: 99;
+}
+
+.dropdown:hover::after {
+  display: block;
+}
+
+.dropdown-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  font-family: "Brandon Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e3c72;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.dropdown-button:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-arrow {
+  transition: transform 0.2s ease;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  background: #f4f6fa;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  transition: max-height 0.3s ease, opacity 0.2s ease, padding 0.3s ease;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: minmax(60px, auto);
+  gap: 8px;
+}
+
+.dropdown:hover .dropdown-menu {
+  max-height: 500px;
+  opacity: 1;
+  padding: 8px;
+}
+
+.dropdown:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu li {
+  margin: 0;
+  display: flex;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1250px) and (min-width: 768px) {
+  .software-container {
+    max-width: 300px;
+    padding-right: 10px;
+  }
+
+  .software-grid,
+  .dropdown-menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .software-card,
+  .dropdown-menu a {
+    gap: 5px;
+    padding: 5px 6px;
+    align-items: center;
+  }
+
+  .software-card:not(.only-logo) img,
+  .dropdown-menu a:not(.only-logo) img {
+    height: 18px;
+    max-width: 18px;
+  }
+
+  .software-card span,
+  .dropdown-menu a span {
+    font-size: clamp(11px, 2.8vw, 13px);
+  }
+}
+
+/* ==========================================================================
+   1. CONFIGURATION DU MENU COMPLET EN FLÈCHES (FIL D'ARIANE) - DESKTOP ONLY
+   ========================================================================== */
+
+@media (min-width: 922px) {
+  /* Alignement global du menu sur toute la hauteur du header Astra */
+  #ast-hf-menu-1.main-header-menu {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Force les structures d'Astra à s'étirer verticalement */
+  .ast-builder-menu-1,
+  .ast-main-header-bar-alignment,
+  .main-header-bar-navigation,
+  #primary-site-navigation-desktop,
+  .main-navigation {
+    height: 100% !important;
+    display: flex !important;
+    align-items: stretch !important;
+  }
+
+  /* Conteneur de chaque onglet du menu principal (Uniquement le premier niveau, hors bouton 742) */
+  #ast-hf-menu-1 > .menu-item:not(#menu-item-742) {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    margin: 0 !important;
+    margin-right: -18px !important; /* Décale légèrement les blocs pour qu'ils s'emboîtent */
+  }
+
+  /* LE LIEN TEXTE DU PREMIER NIVEAU (Devient la flèche) */
+  #ast-hf-menu-1 > .menu-item:not(#menu-item-742) > .menu-link {
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+    padding: 0 40px 0 35px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+
+    /* Découpe géométrique de la flèche avec chevron à gauche ET à droite */
+    clip-path: polygon(
+      0% 0%,
+      calc(100% - 20px) 0%,
+      100% 50%,
+      calc(100% - 20px) 100%,
+      0% 100%,
+      20px 50%
+    ) !important;
+    transition:
+      background-color 0.2s ease-in-out,
+      color 0.2s ease-in-out;
+  }
+
+  /* --- EFFET DE SURVOL BLEU FONCÉ --- */
+  #ast-hf-menu-1 > .menu-item:not(#menu-item-742) > .menu-link:hover {
+    background-color: #1f2a7a !important; /* Ton bleu foncé au survol */
+    color: #ffffff !important;
+  }
+
+  /* Nettoyage des soulignements/barres natifs d'Astra */
+  #ast-hf-menu-1 .menu-link::before {
+    display: none !important;
+  }
+
+  /* --- LOGIQUE DE COULEUR ACTIVE D'ASTRA --- */
+  #ast-hf-menu-1 > .menu-item.current-menu-item > .menu-link,
+  #ast-hf-menu-1 > .menu-item.current_page_item > .menu-link,
+  #ast-hf-menu-1 > .menu-item.current-menu-ancestor > .menu-link {
+    background-color: var(--ast-global-color-1) !important;
+  }
+} /* FIN DE LA MEDIA QUERY DESKTOP */
+
+/* --- PROTECTION ET CONFIGURATION DES SOUS-MENUS (S'applique partout proprement) --- */
+#ast-hf-menu-1 .sub-menu {
+  clip-path: none !important;
+}
+
+#ast-hf-menu-1 .sub-menu .menu-item {
+  clip-path: none !important;
+  background: none !important;
+}
+
+/* Style de base commun pour tous les liens du sous-menu */
+#ast-hf-menu-1 .sub-menu .menu-link {
+  clip-path: none !important;
+  background-color: transparent !important;
+  padding: 10px 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease !important;
+}
+
+/* On force les flèches SVG internes du sous-menu à suivre la couleur du texte */
+#ast-hf-menu-1 .sub-menu .menu-link .ast-arrow-svg {
+  fill: currentColor !important;
+  width: 12px !important;
+  margin-right: 8px !important;
+}
+
+/* --- ATTRIBUTION DES COULEURS PAR ITEM CHIRURGICAL (VIA ID) --- */
+
+/* 1. Affaires Générales (#menu-item-511) -> Bleu Cyan #00AECB */
+#menu-item-511 > .menu-link {
+  color: #00aecb !important;
+
+  /*style a retirer pour réactiver les boutton*/
+  pointer-events: none !important;
+  cursor: default !important;
+  filter: grayscale(1) !important;
+  opacity: 0.5 !important;
+}
+#menu-item-511 > .menu-link:hover {
+  background-color: #00aecb !important;
+  color: #ffffff !important;
+}
+
+/* 2. Cabinet du Maire (#menu-item-514) -> Vert #64B979 */
+#menu-item-514 > .menu-link {
+  color: #64b979 !important;
+
+  /*style a retirer pour réactiver les boutton*/
+  pointer-events: none !important;
+  cursor: default !important;
+  filter: grayscale(1) !important;
+  opacity: 0.5 !important;
+}
+#menu-item-514 > .menu-link:hover {
+  background-color: #64b979 !important;
+  color: #ffffff !important;
+}
+
+/* 3. Finances (#menu-item-512) -> Gris-Bleu #a0b5c5 */
+#menu-item-512 > .menu-link {
+  color: #a0b5c5 !important;
+  
+  /*style a retirer pour réactiver les boutton*/
+  pointer-events: none !important;
+  cursor: default !important;
+  filter: grayscale(1) !important;
+  opacity: 0.5 !important;
+}
+#menu-item-512 > .menu-link:hover {
+  background-color: #a0b5c5 !important;
+  color: #ffffff !important;
+}
+
+/* 4. Scolaire (#menu-item-510) -> Rose/Magenta #E02E89 */
+#menu-item-510 > .menu-link {
+  color: #e02e89 !important;
+  
+  /*style a retirer pour réactiver les boutton*/
+  pointer-events: none !important;
+  cursor: default !important;
+  filter: grayscale(1) !important;
+  opacity: 0.5 !important;
+}
+#menu-item-510 > .menu-link:hover {
+  background-color: #e02e89 !important;
+  color: #ffffff !important;
+}
+
+/* 5. Sport (#menu-item-919) -> Jaune #FAB600 */
+#menu-item-919 > .menu-link {
+  color: #fab600 !important;
+
+  /*style a retirer pour réactiver les boutton*/
+  pointer-events: none !important;
+  cursor: default !important;
+  filter: grayscale(1) !important;
+  opacity: 0.5 !important;
+}
+#menu-item-919 > .menu-link:hover {
+  background-color: #fab600 !important;
+  color: #ffffff !important;
+}
+
+/* 6. Pages par défaut (Informatique #509 & Ressources Humaines #508) -> Bleu clair #3caadd */
+#menu-item-509 > .menu-link {
+  color: #3caadd !important;
+
+}
+#menu-item-508 > .menu-link:hover {
+  background-color: #3caadd !important;
+  color: #ffffff !important;
+}
+
+#menu-item-508 > .menu-link {
+  color: #3caadd !important;  
+
+  /*style a retirer pour réactiver les boutton*/
+  pointer-events: none !important;
+  cursor: default !important;
+  filter: grayscale(1) !important;
+  opacity: 0.5 !important;
+}
+#menu-item-509 > .menu-link:hover   {
+  background-color: #3caadd !important;
+  color: #ffffff !important;
+}
+
+/* --- NETTOYAGE DU FOND DE L'ICÔNE DE SOUS-MENU --- */
+#ast-hf-menu-1 .dropdown-menu-toggle,
+#ast-hf-menu-1 .dropdown-menu-toggle *,
+#ast-hf-menu-1 .ast-header-navigation-arrow,
+#ast-hf-menu-1 .ast-arrow-svg {
+  background-color: transparent !important;
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  margin-left: 5px !important;
+  color: #ffffff !important;
+}
+#ast-hf-menu-1 .dropdown-menu-toggle svg {
+  fill: #ffffff !important;
+}
+/* ==========================================================================
+   AJUSTEMENT RESPONSIVE INTERMÉDIAIRE (Évite la disparition des boutons)
+   ========================================================================== */
+
+@media (min-width: 922px) and (max-width: 1150px) {
+  
+  /* On réduit la taille des polices du premier niveau */
+  #ast-hf-menu-1 > .menu-item:not(#menu-item-742) > .menu-link {
+    font-size: 11px !important; /* On passe de 13px à 11px */
+    letter-spacing: 0px !important;
+    
+    /* COMPRESSION DES CHEVRONS : On réduit drastiquement les paddings internes */
+    padding: 0 28px 0 25px !important; /* Moins large pour gagner de la place */
+    
+    /* Optionnel : si tes chevrons sont trop pointus pour un petit padding */
+    clip-path: polygon(
+      0% 0%,
+      calc(100% - 15px) 0%,
+      100% 50%,
+      calc(100% - 15px) 100%,
+      0% 100%,
+      15px 50%
+    ) !important;
+  }
+
+  /* On ajuste l'espacement entre les blocs pour accentuer le serrage */
+  #ast-hf-menu-1 > .menu-item:not(#menu-item-742) {
+    margin-right: -13px !important; /* Ajusté par rapport au nouveau clip-path */
+  }
+
+  /* Si le bloc logo prend trop de place à gauche, on réduit sa marge droite */
+  .site-header-above-section-left .site-header-focus-item {
+    padding-right: 25px !important; /* On passe de 45px à 25px */
+  }
+}
+/* ==========================================================================
+   STYLE DU MENU BURGER MOBILE (Version Chevrons)
+   ========================================================================== */
+
+/* ==========================================================================
+   STYLE SPÉCIFIQUE POUR "VOS LECTURES" (ÉPURÉ ET HARMONISÉ)
+   ========================================================================== */
+#ast-hf-mobile-menu #menu-item-885 {
+    margin: 15px 10px 55px 10px !important; /* Augmenté pour laisser de la place à la ligne + titre */
+    padding: 0 !important;
+    position: relative;
+}
+
+#ast-hf-mobile-menu #menu-item-885 > .menu-link {
+    color: #1f2a7a !important; /* Ton bleu foncé de base */
+    border-left: 4px solid #1f2a7a !important; /* Ligne de repère comme les services */
+    background-color: rgba(31, 42, 122, 0.05) !important; /* Fond très subtil */
+    
+    /* Propriétés physiques alignées sur les services */
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 13px !important;
+    padding: 12px 35px 12px 20px !important;
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    transition: all 0.2s ease;
+}
+
+/* LE CHEVRON HARMONISÉ POUR "VOS LECTURES" */
+#ast-hf-mobile-menu #menu-item-885 > .menu-link::after {
+    content: "" !important;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 100%;
+    background-color: #1f2a7a !important; /* Pointe de flèche bleu foncé */
+    clip-path: polygon(0% 25%, 50% 50%, 0% 75%, 30% 75%, 80% 50%, 30% 25%) !important;
+    transition: transform 0.2s ease;
+}
+
+/* --- VRAIE SÉPARATION VISIBLE ET CHANGEMENT DE TITRE --- */
+#ast-hf-mobile-menu #menu-item-885::after {
+    content: "Vos Services" !important;
+    display: block;
+    position: absolute;
+    bottom: -45px; /* Descend le titre pour laisser de la place à la ligne */
+    left: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1f2a7a;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    width: calc(100% - 20px); /* S'aligne parfaitement sur la largeur des boutons */
+    border-top: 2px solid #e2e8f0; /* La ligne de séparation */
+    padding-top: 12px; /* Espace entre la ligne et le texte "Vos Services" */
+}
+
+/* ON SUPPRIME LE GRAND ESPACE BLANC ICI */
+#ast-hf-mobile-menu #menu-item-660 {
+    margin-top: 0px !important; /* Reset de la grosse marge qui créait le trou blanc */
+}
+
+
+/* ==========================================================================
+   2. APPLICATION DU DESIGN CHEVRON SUR LES SERVICES
+   ========================================================================== */
+
+/* Base commune pour tous les boutons de direction */
+#ast-hf-mobile-menu .menu-item:not(#menu-item-885) {
+    position: relative; /* Indispensable pour caler la pointe du chevron */
+}
+
+#ast-hf-mobile-menu .menu-item:not(#menu-item-885) > .menu-link {
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 13px !important;
+    padding: 12px 35px 12px 20px !important; /* Plus de padding à droite pour ne pas chevaucher la flèche */
+    margin: 6px 10px !important;
+    border-radius: 6px !important; 
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    transition: all 0.2s ease;
+}
+
+/* CRÉATION DE LA POINTE EN CHEVRON À DROITE */
+#ast-hf-mobile-menu .menu-item:not(#menu-item-885) > .menu-link::after {
+    content: "" !important;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 100%;
+    
+    /* Découpe géométrique d'une pointe de flèche (comme ton menu PC) */
+    clip-path: polygon(0% 25%, 50% 50%, 0% 75%, 30% 75%, 80% 50%, 30% 25%) !important;
+    transition: transform 0.2s ease;
+}
+
+/* Petit effet au clic : la flèche se décale vers la droite */
+#ast-hf-mobile-menu .menu-item:not(#menu-item-885) > .menu-link:active::after {
+    transform: translateY(-50%) translateX(3px);
+}
+
+
+/* --- 
+
+ATTRIBUTION DES COULEURS CHIRURGICALES (TEXTE + BORDURE + CHEVRON) MOBILE
+
+--- */
+
+/* 1. Affaires Générales (#menu-item-660) -> #00AECB */
+#ast-hf-mobile-menu #menu-item-660 > .menu-link {
+    color: #00aecb !important;
+    border-left: 4px solid #00aecb !important;
+    background-color: rgba(0, 174, 203, 0.05) !important;
+
+    /*style a retirer pour réactiver les boutton*/
+    pointer-events: none !important;
+    cursor: default !important;
+    filter: grayscale(1) !important;
+    opacity: 0.5 !important;
+}
+#ast-hf-mobile-menu #menu-item-660 > .menu-link::after {
+    background-color: #00aecb !important; /* Couleur de la pointe */
+}
+
+/* 2. Cabinet du Maire (#menu-item-657) -> Vert #64B979 */
+#ast-hf-mobile-menu #menu-item-657 > .menu-link {
+    color: #64b979 !important;
+    border-left: 4px solid #64b979 !important;
+    background-color: rgba(100, 185, 121, 0.05) !important;
+
+    /*style a retirer pour réactiver les boutton*/
+    pointer-events: none !important;
+    cursor: default !important;
+    filter: grayscale(1) !important;
+    opacity: 0.5 !important;
+}
+#ast-hf-mobile-menu #menu-item-657 > .menu-link::after {
+    background-color: #64b979 !important;
+}
+
+/* 3. Finances (#menu-item-659) -> Gris-Bleu #a0b5c5 */
+#ast-hf-mobile-menu #menu-item-659 > .menu-link {
+    color: #a0b5c5 !important;
+    border-left: 4px solid #a0b5c5 !important;
+    background-color: rgba(160, 181, 197, 0.05) !important;
+
+    /*style a retirer pour réactiver les boutton*/
+    pointer-events: none !important;
+    cursor: default !important;
+    filter: grayscale(1) !important;
+    opacity: 0.5 !important;
+}
+#ast-hf-mobile-menu #menu-item-659 > .menu-link::after {
+    background-color: #a0b5c5 !important;
+}
+
+/* 4. Informatique (#menu-item-662) -> Bleu clair #3caadd */
+#ast-hf-mobile-menu #menu-item-662 > .menu-link {
+    color: #3caadd !important;
+    border-left: 4px solid #3caadd !important;
+    background-color: rgba(60, 170, 221, 0.05) !important;
+}
+#ast-hf-mobile-menu #menu-item-662 > .menu-link::after {
+    background-color: #3caadd !important;
+}
+
+/* 5. Ressources Humaines (#menu-item-663) -> Bleu clair #3caadd */
+#ast-hf-mobile-menu #menu-item-663 > .menu-link {
+    color: #3caadd !important;
+    border-left: 4px solid #3caadd !important;
+    background-color: rgba(60, 170, 221, 0.05) !important;
+
+    /*style a retirer pour réactiver les boutton*/
+    pointer-events: none !important;
+    cursor: default !important;
+    filter: grayscale(1) !important;
+    opacity: 0.5 !important;
+}
+#ast-hf-mobile-menu #menu-item-663 > .menu-link::after {
+    background-color: #3caadd !important;
+}
+
+/* 6. Scolaire (#menu-item-661) -> Rose/Magenta #E02E89 */
+#ast-hf-mobile-menu #menu-item-661 > .menu-link {
+    color: #e02e89 !important;
+    border-left: 4px solid #e02e89 !important;
+    background-color: rgba(224, 46, 137, 0.05) !important;
+
+    /*style a retirer pour réactiver les boutton*/
+    pointer-events: none !important;
+    cursor: default !important;
+    filter: grayscale(1) !important;
+    opacity: 0.5 !important;
+}
+#ast-hf-mobile-menu #menu-item-661 > .menu-link::after {
+    background-color: #e02e89 !important;
+}
+
+/* 7. Sport (#menu-item-918) -> Jaune #FAB600 */
+#ast-hf-mobile-menu #menu-item-918 > .menu-link {
+    color: #fab600 !important;
+    border-left: 4px solid #fab600 !important;
+    background-color: rgba(250, 182, 0, 0.05) !important;
+
+    /*style a retirer pour réactiver les boutton*/
+    pointer-events: none !important;
+    cursor: default !important;
+    filter: grayscale(1) !important;
+    opacity: 0.5 !important;
+}
+#ast-hf-mobile-menu #menu-item-918 > .menu-link::after {
+    background-color: #fab600 !important;
+}
+/* ==========================================================================
+   CONFLENT / BLOC LOGO & TITRES : FOND BLANC "FULL LEFT" EN CHEVRON
+   ========================================================================== */
+
+/* 1. On s'assure que le conteneur parent ne bloque pas le débordement à gauche */
+.site-header-above-section-left.site-header-section {
+  height: 100% !important;
+  display: flex !important;
+  align-items: stretch !important;
+  overflow: visible !important; /* Important pour laisser passer le fond blanc */
+}
+
+/* 2. Le bloc blanc avec l'extension à gauche */
+.site-header-above-section-left .site-header-focus-item {
+  background-color: #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  position: relative !important;
+  z-index: 10 !important;
+
+  /* TECHNIQUE DE L'EXTENSION À GAUCHE */
+  margin-left: -1000px !important; /* On pousse le bloc très loin à gauche hors de l'écran */
+  padding-left: 1020px !important; /* On ramène le contenu (logo) à 20px du bord visible */
+  padding-right: 45px !important; /* Espace avant la pointe à droite */
+
+  /* DÉCOUPE : Le point 0% 0% commence maintenant tout au bout des -1000px */
+  clip-path: polygon(
+    0% 0%,
+    calc(100% - 20px) 0%,
+    100% 50%,
+    calc(100% - 20px) 100%,
+    0% 100%
+  ) !important;
+}
+
+/* 3. Ajustement du logo et des textes pour qu'ils ne bougent pas */
+.site-header-above-section-left .site-branding.ast-site-identity {
+  background: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px;
+  height: auto !important;
+  clip-path: none !important;
+}
+
+/* Ajustement pour mobile : on réduit l'extension si besoin pour éviter des bugs de scroll */
+@media (max-width: 921px) {
+  .site-header-above-section-left .site-header-focus-item {
+    margin-left: -500px !important;
+    padding-left: 510px !important;
+  }
+}
+
+/* ==========================================================================
+   2. STYLE DU BOUTON ISOLÉ (MENU ITEM 742)
+   ========================================================================== */
+
+#menu-item-742 {
+  display: flex !important;
+  align-items: center !important;
+  margin-left: 25px !important; /* Espace pour le détacher du bloc flèche */
+}
+
+#menu-item-742 .menu-link,
+#menu-item-742 .menu-link:visited {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #3caadd !important; /* Bleu clair */
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+#menu-item-742 .menu-link:hover,
+#menu-item-742 .menu-link:focus,
+#menu-item-742 .menu-link:active {
+  background-color: #1e1b4b !important; /* Bleu foncé au survol */
+  color: #ffffff !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   3. DESIGN DU PLAN DU SITE (PAGE 737)
+   ========================================================================== */
+
+/* Centrage du bloc principal au milieu de la page */
+.post-737 .wp-block-page-list {
+  list-style-type: none !important;
+  padding-left: 0 !important;
+  margin: 40px auto !important;
+  max-width: 500px;
+  display: block;
+}
+
+/* Nettoyage des sous-listes */
+.post-737 .wp-block-navigation__submenu-container {
+  list-style-type: none !important;
+  padding-left: 0 !important;
+  margin: 0;
+}
+
+/* Style de base pour TOUS les liens de la liste */
+.post-737 .wp-block-pages-list__item__link {
+  display: inline-block;
+  color: #475569 !important; /* Gris ardoise pro */
+  text-decoration: none !important;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Effet au survol : fond bleu clair, texte blanc et léger glissement */
+.post-737 .wp-block-pages-list__item__link:hover {
+  background-color: #3caadd !important;
+  color: #ffffff !important;
+  transform: translateX(6px);
+}
+
+/* Icône pour les pages simples (sans enfant) */
+.post-737
+  .wp-block-pages-list__item:not(.has-child)
+  > .wp-block-pages-list__item__link::before {
+  content: "📄";
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+/* Style pour les dossiers parents (Ex: Informatique) */
+.post-737
+  .wp-block-pages-list__item.has-child
+  > .wp-block-pages-list__item__link {
+  font-weight: 700;
+  color: #1e1b4b !important; /* Bleu foncé */
+  font-size: 16px;
+}
+
+.post-737
+  .wp-block-pages-list__item.has-child
+  > .wp-block-pages-list__item__link::before {
+  content: "📁";
+  margin-right: 8px;
+  font-size: 15px;
+}
+
+/* Structure de l'arborescence (Sous-menus décalés proprement) */
+.post-737 .wp-block-navigation__submenu-container {
+  margin-left: 24px !important;
+  margin-top: 4px;
+  margin-bottom: 12px;
+  border-left: 2px solid #e2e8f0; /* Ligne verticale de liaison */
+  padding-left: 14px !important;
+}
+
+/* Liens spécifiques des sous-menus */
+.post-737
+  .wp-block-navigation__submenu-container
+  .wp-block-pages-list__item__link {
+  font-size: 14px;
+  color: #64748b !important;
+}
+
+/* Mise en valeur de la page actuelle ("plan site") */
+.post-737
+  .wp-block-pages-list__item.current-menu-item
+  > .wp-block-pages-list__item__link {
+  background-color: #f1f5f9 !important;
+  font-weight: bold;
+  border: 1px dashed #3caadd;
+}
+
+/* ==========================================================================
+   4. ACCESSIBILITÉ & LIENS D'ÉVITEMENT
+   ========================================================================== */
+
+.lien-evitement-plan,
+.lien-evitement-plan:hover,
+.lien-evitement-plan:visited {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 100000;
+}
+
+.lien-evitement-plan:active,
+.lien-evitement-plan:focus {
+  background-color: #f1f1f1 !important;
+  box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6) !important;
+  color: #0073aa !important;
+  display: block !important;
+  font-weight: 600 !important;
+  height: auto !important;
+  line-height: normal !important;
+  padding: 15px 23px 14px !important;
+  position: absolute !important;
+  left: 6px !important;
+  top: var(--admin-bar-top) !important; /* Évite la barre d'administration WP */
+  text-decoration: none !important;
+  text-transform: none !important;
+  width: auto !important;
+  z-index: 100000 !important;
+}
+
+
+/* Limite le titre à 2 lignes maximum */
+.ast-site-title-wrap .site-title a {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    word-break: break-word !important; /* Évite qu'un mot trop long casse la mise en page */
+}
+
+/* Limite la description (Intranet) à 2 lignes maximum (si besoin) */
+.ast-site-title-wrap .site-description {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}

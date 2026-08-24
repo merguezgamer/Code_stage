@@ -1,0 +1,114 @@
+/* =============================================
+   TOPBAR - SECTION CLASSIQUE DANS LE FLUX
+   ============================================= */
+
+#intranet-topbar {
+    /* Masquée par défaut */
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0s linear 0.1s, opacity 0.3s ease;
+
+    /* Styles de base */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 8px 16px;
+    min-height: 40px;
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+    position: relative; /* Nécessaire pour positionner le bouton de fermeture */
+}
+
+/* Quand la barre doit être affichée */
+#intranet-topbar.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* =============================================
+   STYLES DES ÉLÉMENTS INTERNES
+   ============================================= */
+.intranet-topbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 1200px;
+    position: relative; /* Permet de positionner le bouton de fermeture absolument */
+}
+
+.intranet-topbar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.intranet-topbar-message {
+    display: flex;
+    align-items: center;
+    flex: 0 1 auto;
+    text-align: center;
+}
+
+.intranet-topbar-message p {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.4;
+}
+
+/* =============================================
+   BOUTON DE FERMETURE
+   ============================================= */
+.intranet-topbar-close {
+    position: absolute;
+    right: 12px; /* Position à droite */
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    color: inherit; /* Héritage de la couleur du parent */
+    padding: 0;
+}
+
+/* Style au survol */
+.intranet-topbar-close:hover {
+    opacity: 0.8;
+}
+
+/* =============================================
+   VARIANTES DE COULEUR
+   ============================================= */
+/* Palette "Bold" */
+.intranet-topbar-info {
+    background: #0078D7; /* Bleu Microsoft */
+    color: #FFFFFF;
+}
+
+.intranet-topbar-warning {
+    background: #FF8C00; /* Orange vif */
+    color: #FFFFFF;
+}
+
+.intranet-topbar-danger {
+    background: #D83B01; /* Rouge vif (style Firefox) */
+    color: #FFFFFF;
+}
+
+.intranet-topbar-success {
+    background: #107C10; /* Vert très foncé (style GitHub) */
+    color: #FFFFFF;
+}

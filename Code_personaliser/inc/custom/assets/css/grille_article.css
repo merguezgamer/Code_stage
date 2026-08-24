@@ -1,0 +1,111 @@
+/* ==========================================================================
+   1. STRUCTURATION DE LA GRILLE DES ARTICLES
+   ========================================================================== */
+
+.articles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* ==========================================================================
+   2. DESIGN DE LA CARTE INDIVIDUELLE (GLASSMORPHISME SUBLÉ)
+   ========================================================================== */
+
+.article-card {
+    display: flex;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+}
+
+.article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================================================
+   3. CADRAGE ET EFFET DE SURVOL DE L'IMAGE
+   ========================================================================== */
+
+.article-card a:first-child {
+    display: block;
+    width: 240px;
+    min-width: 240px;
+}
+
+.article-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.article-card:hover .article-image {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   4. METADONNEES ET CONTENU DE L'ARTICLE
+   ========================================================================== */
+
+.article-card-content {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.article-card-content h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.article-card-content h3 a {
+    text-decoration: none;
+    color: #111827;
+}
+
+.article-card-content h3 a:hover {
+    color: #2563eb;
+}
+
+.article-meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 10px;
+}
+
+.article-card-content p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE TABLETTE ET MOBILE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .article-card {
+        flex-direction: column;
+    }
+
+    .article-card a:first-child {
+        width: 100%;
+    }
+
+    .article-image {
+        height: 200px;
+    }
+}

@@ -1,0 +1,294 @@
+/* ==========================================================================
+   CONSTRUCTEUR PRINCIPAL ET ALIGNEMENT DES BOUTONS
+   ========================================================================== */
+.horoscope-container {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 15px 0;
+}
+
+/* Conteneur direct des deux boutons */
+.horoscope-container div[style*="display:inline"],
+.horoscope-container > div:first-of-type {
+    display: flex !important;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+/* ==========================================================================
+   BOUTONS DE L'EN-TÊTE (HOROSCOPE + OUTLOOK HARMONISÉS)
+   ========================================================================== */
+/* Style commun de base pour la structure des boutons */
+.horoscope-open-btn,
+.btn-outlook {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px; /* Hauteur identique pour un alignement parfait */
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 50px; /* Bords parfaitement arrondis pour les deux */
+    cursor: pointer;
+    box-sizing: border-box;
+    text-decoration: none !important;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.2s ease, 
+                background-color 0.2s ease, 
+                border-color 0.2s ease;
+}
+
+/* Bouton Horoscope (Principal - Rempli) */
+.horoscope-open-btn {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #ffffff !important;
+    border: none;
+    box-shadow: 0 4px 15px rgba(30, 60, 114, 0.2);
+}
+
+.horoscope-open-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(30, 60, 114, 0.35);
+}
+
+/* Bouton Outlook (Secondaire - Style Outline épuré) */
+.btn-outlook {
+    background-color: #ffffff;
+    color: #1e3c72 !important;
+    border: 2px solid #1e3c72;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.btn-outlook:hover {
+    transform: translateY(-2px);
+    background-color: #f8fafc;
+    box-shadow: 0 6px 18px rgba(30, 60, 114, 0.15);
+}
+
+/* Comportement au clic pour les deux boutons */
+.horoscope-open-btn:active,
+.btn-outlook:active {
+    transform: scale(0.97) translateY(0);
+}
+
+/* Icône dynamique avant le texte Outlook */
+.btn-outlook::before {
+    content: "📅";
+    margin-right: 8px;
+    font-size: 15px;
+}
+
+/* Version de secours du bouton Outlook si aucun RDV proche */
+.btn-outlook[title*="Pas de rdv"] {
+    background-color: #f8fafc;
+    color: #64748b !important;
+    border-color: #cbd5e1;
+    box-shadow: none;
+}
+
+.btn-outlook[title*="Pas de rdv"]:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.btn-outlook[title*="Pas de rdv"]::before {
+    content: "🗓️";
+}
+
+/* ==========================================================================
+   DROPDOWN : GRILLE DES SIGNES ZODIACAUX
+   ========================================================================== */
+.zodiac-wrapper {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 15px;
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    width: max-content;
+    max-width: 90vw;
+}
+
+.zodiac-wrapper.show {
+    display: block;
+    animation: horoFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zodiac-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+.zodiac-btn {
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 12px 8px;
+    height: 85px;
+    width: 85px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.zodiac-btn:hover {
+    transform: translateY(-3px);
+    border-color: #2a5298;
+    color: #ffffff;
+    box-shadow: 0 6px 15px rgba(42, 82, 152, 0.1);
+}
+
+.zodiac-ico {  
+    font-size: 26px; 
+    margin-bottom: 4px; 
+    color: #4b6cb7; 
+}
+
+.zodiac-txt { 
+    font-size: 12px; 
+    font-weight: 600; 
+}
+
+/* ==========================================================================
+   FENÊTRE MODALE (AFFICHAGE DE L'HOROSCOPE)
+   ========================================================================== */
+.horoscope-modal-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999999 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.horoscope-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.horoscope-modal-card {
+    background: #ffffff !important;
+    width: 92%;
+    max-width: 540px;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-height: 80vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.horoscope-modal-overlay.show .horoscope-modal-card {
+    transform: scale(1);
+}
+
+.horoscope-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #f1f5f9;
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: bold;
+    color: #64748b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.horoscope-modal-close:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+    transform: rotate(90deg);
+}
+
+.horo-modal-header {
+    text-align: center;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.horo-modal-emoji { font-size: 48px; display: block; margin-bottom: 8px; }
+.horo-modal-title { margin: 0 !important; font-size: 24px !important; font-weight: 700 !important; color: #1e3c72 !important; }
+.horo-modal-date { font-size: 13px; text-transform: uppercase; color: #94a3b8; margin-top: 4px; font-weight: 600; }
+
+.horo-modal-reading-body {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: #334155 !important;
+    white-space: pre-wrap;
+    text-align: left;
+}
+
+/* ÉLÉMENTS DE CHARGEMENT & ERREURS */
+.horo-loading-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    color: #64748b;
+}
+
+.horo-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f4f6;
+    border-top: 4px solid #1e3c72;
+    border-radius: 50%;
+    animation: horoSpherical 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+.horo-error { color: #dc2626; text-align: center; padding: 30px 0; font-weight: 500; }
+
+/* ==========================================================================
+   ANIMATIONS & MEDIA QUERIES (RESPONSIVE)
+   ========================================================================== */
+@keyframes horoSpherical { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes horoFadeIn { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (max-width: 768px) { 
+    .zodiac-grid { grid-template-columns: repeat(4, 1fr); } 
+}
+
+@media (max-width: 480px) { 
+    .zodiac-grid { grid-template-columns: repeat(3, 1fr); } 
+    .horoscope-modal-card { padding: 25px 20px; } 
+    .horoscope-open-btn, .btn-outlook { width: 100%; } /* Boutons l'un sous l'autre sur mobile très étroit */
+}

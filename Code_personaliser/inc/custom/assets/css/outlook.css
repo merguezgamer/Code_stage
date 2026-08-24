@@ -1,0 +1,851 @@
+/* ==========================================================================
+   CORRECTIF : INTERFACE DE FULLCALENDAR (Bouton actif forcé en Bleu Foncé)
+   ========================================================================== */
+
+/* Titre principal du calendrier (ex: "juin 2026") */
+.fc .fc-toolbar-title {
+  color: #3CAADD !important;
+  font-weight: 700 !important;
+}
+
+/* Boutons de navigation et de vue par défaut (Bleu Clair) */
+.fc .fc-button-primary {
+  background-color: #3CAADD !important;
+  border-color: #3CAADD !important;
+  color: #ffffff !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+/* Boutons au survol (Hover) -> Passent en Bleu Foncé */
+.fc .fc-button-primary:hover,
+.fc .fc-button-primary:focus {
+  background-color: #1f2a7a !important;
+  border-color: #1f2a7a !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* 🌟 LE CORRECTIF ICI : Bouton actuellement actif/enfoncé (ex: "week") -> Forcé en Bleu Foncé */
+.fc .fc-button-primary.fc-button-active,
+.fc .fc-button-primary:not(:disabled):active,
+.fc .fc-button-primary:not(:disabled).fc-button-active {
+  background-color: #1f2a7a !important;
+  border-color: #1f2a7a !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Boutons désactivés */
+.fc .fc-button-primary:disabled {
+  background-color: #3CAADD !important;
+  border-color: #3CAADD !important;
+  opacity: 0.5 !important;
+}
+
+
+/* 2. MODAL DE RÉSERVATION (BOUTONS ET CHAMPS) */
+
+/* Bouton Confirmer / Soumettre */
+[id^="obc-submit-"] {
+  background-color: #3CAADD !important;
+  color: #ffffff !important;
+  border: none !important;
+  transition: background-color 0.15s ease !important;
+}
+
+[id^="obc-submit-"]:hover:not(:disabled) {
+  background-color: #1f2a7a !important;
+}
+
+/* Bouton Annuler / Fermer */
+[id^="obc-close-"] {
+  color: #3CAADD !important;
+  border: 1px solid #3CAADD !important;
+  background: transparent !important;
+  transition: all 0.15s ease !important;
+}
+
+[id^="obc-close-"]:hover {
+  background-color: rgba(31, 42, 122, 0.08) !important;
+  border-color: #1f2a7a !important;
+  color: #1f2a7a !important;
+}
+
+/* Focus autour des champs de texte et listes déroulantes du modal */
+.obc-modal input:focus,
+.obc-modal select:focus {
+  border-color: #3CAADD !important;
+  box-shadow: 0 0 0 3px rgba(60, 170, 221, 0.25) !important;
+  outline: none !important;
+}
+
+/* Label de résumé des heures dans le modal */
+[id^="obc-time-render-"] strong {
+  color: #3CAADD !important;
+}
+
+
+/* 3. LISTE D'AUTOCOMPLÉTION (ADRESSES) */
+
+.obc-autocomplete-suggestions {
+  border: 1px solid #3CAADD !important;
+}
+
+/* Élément de la liste au survol */
+.obc-suggestion-item:hover {
+  background-color: #1f2a7a !important;
+  color: #ffffff !important;
+}
+
+
+/* 4. FEEDBACK SUR L'ÉVÉNEMENT SÉLECTIONNÉ */
+
+/* Le contour bleu lors du clic sur un événement passe sur ton bleu clair principal */
+.fc-event.obc-event-active {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #3CAADD !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. CONFIGURATION DE L'ENGINE FULLCALENDAR (LOOK SAAS PREMIUM)
+   -------------------------------------------------------------------------- */
+.fc {
+  --fc-border-color: #f1f5f9; 
+  --fc-button-bg-color: #ffffff;
+  --fc-button-border-color: #e2e8f0;
+  --fc-button-text-color: #3CAADD;
+  --fc-button-hover-bg-color: #f8fafc;
+  --fc-button-hover-border-color: #cbd5e1;
+  --fc-button-active-bg-color: #f1f5f9;
+  --fc-button-active-border-color: #cbd5e1;
+
+  flex-grow: 1 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* 🌟 ARRONDI GLOBAL DE LA GRILLE DU CALENDRIER */
+.fc-view-harness {
+  border-radius: 12px !important;    
+  overflow: visible !important;       /* 🌟 FIX : Permet au tooltip de déborder de la grille sans être coupé */
+  border: 1px solid #e2e8f0 !important; 
+  background: #ffffff !important;
+}
+
+/* En-tête (Toolbar supérieure) */
+.fc-header-toolbar {
+  position: relative !important;
+  z-index: 99 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 1.25rem !important;
+  background: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.fc .fc-toolbar-title {
+  font-size: 1.05rem !important;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* Boutons de navigation (Prev, Next, Today, Views) */
+.fc .fc-button {
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  font-size: 0.85rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.2s ease !important;
+  text-shadow: none !important;
+}
+
+.fc .fc-button-primary:not(:disabled).fc-button-active, 
+.fc .fc-button-primary:not(:disabled):active {
+  background-color: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+.fc .fc-button-primary:disabled {
+  background-color: #f1f5f9 !important;
+  border-color: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  opacity: 0.7;
+}
+
+/* Jours de la semaine */
+.fc-col-header-cell {
+  background: #ffffff !important;
+  padding: 12px 0 !important;
+}
+
+.fc-col-header-cell-cushion {
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  text-decoration: none !important;
+}
+
+/* Sublimation de la colonne "Aujourd'hui" */
+.fc-day-today {
+  background: rgba(59, 130, 246, 0.02) !important;
+}
+.fc-day-today .fc-col-header-cell-cushion {
+  color: #2563eb !important;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 10px !important;
+  border-radius: 20px;
+  font-weight: 700 !important;
+}
+
+/* Grille horaire */
+.fc-timegrid-slot {
+  height: 55px !important;
+  cursor: pointer !important;
+  border-bottom: 1px dashed #f1f5f9 !important;
+}
+
+.fc-timegrid-slot-label-cushion {
+  font-size: 0.75rem !important;
+  color: #64748b !important;
+  font-weight: 500;
+}
+
+.fc-timegrid-slot:hover {
+  background: rgba(37, 99, 235, 0.03) !important;
+}
+
+.fc-highlight {
+  background: rgba(37, 99, 235, 0.08) !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. DESIGN DES ÉVÉNEMENTS (CRENAUX)
+   -------------------------------------------------------------------------- */
+.fc-timegrid-event {
+  border-radius: 4px !important; /* Angles discrets pour les événements */
+  padding: 6px 10px !important;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.02) !important;
+  border: none !important;
+}
+
+.fc-event-main {
+  padding: 0 !important;
+}
+.fc-event-time {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+.fc-event-title {
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+/* 🟢 Style : Événement Validé (Occupé) */
+.ev-valide, 
+[style*="rgb(59, 130, 246)"] {
+  background-color: #eff6ff !important; 
+  border-left: 4px solid #2563eb !important; 
+}
+.ev-valide *, 
+[style*="rgb(59, 130, 246)"] * {
+  color: #1e40af !important;
+}
+
+/* 🟠 Style : Événement En Attente */
+.fc-v-event.ev-en-attente,
+.fc-h-event.ev-en-attente,
+.ev-en-attente,
+[style*="rgb(245, 158, 11)"] {
+  background-color: #fffbeb !important;
+  border-left: 4px solid #d97706 !important;
+  text-shadow: none !important;
+}
+.ev-en-attente *,
+[style*="rgb(245, 158, 11)"] * {
+  color: #92400e !important;
+}
+
+.ev-en-attente .fc-event-title::before {
+  content: "⏳ ";
+  font-size: 0.9em;
+}
+
+/* --------------------------------------------------------------------------
+   4. COMPOSANT MODALE UI (Flou arrière-plan & comportement DOM)
+   -------------------------------------------------------------------------- */
+.obc-modal-overlay {
+  display: none;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999999 !important;
+  background: rgba(15, 23, 42, 0.3) !important; 
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.obc-modal-overlay.is-active {
+  display: flex;
+  opacity: 1;
+}
+
+.obc-modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 700px;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e2e8f0;
+  transform: scale(0.95);
+  transition: transform 0.2s ease;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box;
+  overflow: visible !important; 
+  max-height: none !important; 
+}
+
+.obc-modal-overlay.is-active .obc-modal-box {
+  transform: scale(1);
+}
+
+.obc-modal-header h4 {
+  margin: 0 0 6px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.obc-modal-header p {
+  margin: 0 0 20px 0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.obc-modal-error,
+#res-error-msg {
+  display: none;
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  color: #991b1b;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+  grid-column: span 2 !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. CHAMPS DE FORMULAIRE & AUTOCOMPLÉTION
+   -------------------------------------------------------------------------- */
+.obc-form-body {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 16px 20px !important;
+  flex-grow: 1;
+  overflow: visible !important; 
+}
+
+.obc-form-group {
+  margin-bottom: 0;
+  position: relative !important; 
+}
+
+.obc-form-group.full-width,
+.obc-time-badge {
+  grid-column: span 2 !important;
+}
+
+.obc-form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.obc-form-group input,
+.obc-form-group select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: all 0.15s;
+  color: #0f172a;
+  background: #ffffff;
+}
+
+.obc-form-group input:focus,
+.obc-form-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+}
+
+.obc-datetime-split {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+
+.obc-datetime-split input[type="date"] {
+  flex: 2 1 140px !important;
+}
+
+.obc-datetime-split select {
+  flex: 1 1 80px !important;
+}
+
+.obc-time-badge {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.obc-autocomplete-suggestions {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  max-height: 180px !important;
+  overflow-y: auto !important; 
+  z-index: 99999999 !important; 
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  margin-top: 4px !important;
+}
+
+.obc-suggestion-item {
+  padding: 10px 14px !important;
+  font-size: 0.9rem !important;
+  color: #0f172a !important;
+  cursor: pointer !important;
+  transition: background 0.15s !important;
+  text-align: left !important;
+}
+
+.obc-suggestion-item:hover {
+  background: #f1f5f9 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. ACTIONS, BOUTONS & ANIMATIONS (SPINNER)
+   -------------------------------------------------------------------------- */
+.obc-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1; 
+}
+
+.obc-btn {
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 0.925rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.obc-btn-secondary {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.obc-btn-secondary:hover {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.obc-btn-primary {
+  background: #2563eb;
+  color: #ffffff;
+  min-width: 140px;
+}
+
+.obc-btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.obc-btn-primary:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+.obc-spinner {
+  display: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffffff;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  animation: obcRotation 0.6s linear infinite;
+  margin-right: 8px;
+}
+
+.obc-spinner.is-active {
+  display: inline-block;
+}
+
+@keyframes obcRotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --------------------------------------------------------------------------
+   7. OPTIMISATIONS SPECIFIQUES TABLETTE & MOBILE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .obc-grid-card {
+    padding: 12px !important;
+    margin-bottom: 15px !important;
+    border-radius: 8px !important;
+  }
+
+  .obc-title {
+    font-size: 1.1rem !important;
+    margin-bottom: 10px !important;
+  }
+
+  .fc .fc-header-toolbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    padding: 6px !important;
+  }
+
+  .fc-header-toolbar .fc-toolbar-chunk:nth-child(2) {
+    order: 1 !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .fc-header-toolbar .fc-toolbar-chunk:nth-child(1) { order: 2 !important; }
+  .fc-header-toolbar .fc-toolbar-chunk:nth-child(3) { order: 3 !important; }
+
+  .fc .fc-button { padding: 4px 8px !important; font-size: 0.75rem !important; }
+  
+  .obc-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .obc-modal-box {
+    max-width: 100% !important;
+    width: 100% !important;
+    max-height: 80vh !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding: 20px 16px !important;
+    overflow-y: auto !important; 
+  }
+
+  .obc-form-body {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .obc-form-group.full-width,
+  .obc-time-badge,
+  .obc-modal-error,
+  #res-error-msg {
+    grid-column: span 1 !important;
+  }
+
+  .obc-modal-overlay.is-active .obc-modal-box {
+    transform: translateY(0);
+  }
+
+  .obc-modal-footer {
+    flex-direction: column-reverse;
+    gap: 10px !important;
+  }
+
+  .obc-btn {
+    width: 100% !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. OVERLAY / TOOLTIP D'INFORMATION D'UN CRÉNEAU
+   -------------------------------------------------------------------------- */
+.obc-event-tooltip {
+  position: absolute !important;
+  z-index: 999999 !important; /* 🌟 Force l'affichage au premier plan */
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1) !important;
+  max-width: 320px !important;
+  width: max-content !important;
+  display: none;
+}
+
+/* 🌟 FIX DIRECT : Gère l'apparition du tooltip au survol/clic sur Desktop */
+.obc-event-tooltip.is-active {
+  display: block !important;
+}
+
+@media (max-width: 768px) {
+  .obc-event-tooltip.is-mobile-active {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2) !important;
+    display: block !important;
+    padding: 24px 20px !important;
+    box-sizing: border-box;
+    animation: obcSlideUp 0.25s ease-out;
+  }
+}
+
+/* 🌟 FEEDBACK VISUEL SUR LES ÉVÉNEMENTS DU CALENDRIER */
+.fc-event {
+  cursor: pointer !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
+}
+
+/* Effet au survol (Hover) */
+.fc-event:hover {
+  filter: brightness(0.92);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(-1px);
+  z-index: 50 !important;
+}
+
+/* État actif (Quand le tooltip de cet événement est ouvert) */
+.fc-event.obc-event-active {
+  filter: brightness(0.85) !important;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #2563eb !important; /* Contour bleu royal style Outlook */
+  z-index: 55 !important;
+}
+
+/* 🌟 DESIGN & ANIMATION DU TOOLTIP MAP */
+.obc-event-tooltip {
+  position: absolute;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  z-index: 9999;
+  width: 280px;
+  max-width: 90vw;
+  display: none;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: auto;
+}
+
+/* Activation fluide du Tooltip desktop */
+.obc-event-tooltip.is-active {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+/* Responsive Mobile : Mode tiroir du bas automatique */
+@media (max-width: 767px) {
+  .obc-event-tooltip.is-mobile-active {
+    display: block !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 20px 20px 0 0 !important;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    padding: 24px 20px 34px 20px;
+    animation: slideUpTooltip 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes slideUpTooltip {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* ==========================================================================
+   AGRANDISSEMENT DES HORAIRES DE LA GRILLE DU CALENDRIER
+   ========================================================================== */
+
+/* Grossit le texte des heures dans la colonne latérale gauche */
+.fc .fc-timegrid-slot-label-cushion {
+  font-size: 1.1rem !important;  /* Augmente la taille (par défaut ~0.85rem) */
+  font-weight: 600 !important;   /* Rend les heures plus épaisses et lisibles */
+  color: #1e293b !important;     /* Une couleur sombre pour un meilleur contraste */
+}
+
+/* Aligne et centre proprement si nécessaire */
+.fc .fc-timegrid-slot-label {
+  vertical-align: middle !important;
+}
+
+/* ==========================================================================
+   OPTIMISATION DU CONTRASTE DE LA GRILLE
+   ========================================================================== */
+
+/* 1. Rendre toutes les lignes de la grille beaucoup plus visibles */
+.fc th, 
+.fc td,
+.fc .fc-timegrid-slots td,
+.fc .fc-timegrid-cols td,
+.fc .fc-scrollgrid {
+  border-color: #cbd5e1 !important; /* Un gris intermédiaire (Slate 300) très net */
+}
+
+/* 2. Structurer les séparateurs principaux (en-têtes et bordures fortes) */
+.fc .fc-scrollgrid-section-header th,
+.fc .fc-col-header-cell {
+  border-bottom-width: 2px !important;
+  border-bottom-color: #94a3b8 !important; /* Bordure sous les jours plus épaisse */
+}
+
+/* 3. Ajouter un fond légèrement grisé sur la colonne des heures pour créer du relief */
+.fc .fc-timegrid-slot-label {
+  background-color: #f8fafc !important; /* Fond très légèrement cassé (Slate 50) */
+  border-right: 2px solid #94a3b8 !important; /* Ligne de séparation verticale nette */
+}
+
+/* 4. Ajouter un fond sur l'en-tête des jours pour bien détacher la grille */
+.fc .fc-col-header-cell {
+  background-color: #f1f5f9 !important; /* Gris doux (Slate 100) */
+}
+
+/* 5. Mettre en valeur le jour actuel (Aujourd'hui) avec ton bleu clair */
+.fc .fc-day-today {
+  background-color: rgba(60, 170, 221, 0.05) !important; /* Léger voile bleu clair sur la colonne */
+}
+.fc .fc-col-header-cell.fc-day-today {
+  background-color: rgba(60, 170, 221, 0.15) !important; /* En-tête du jour J plus visible */
+}
+
+/* ==========================================================================
+   CORRECTIF : SUPPRESSION DE L'ESPACE BLANC SOUS L'EN-TÊTE des jours
+   ========================================================================== */
+
+/* 1. Force la jonction des bordures et supprime les marges cachées du scroller de l'en-tête */
+.fc .fc-scroller-harness {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* 2. Élimine l'espace vide généré par l'absence de la ligne "All-Day" (toute la journée) */
+.fc-timegrid-slots, 
+.fc-timegrid-cols {
+  margin-top: -1px !important; /* Recouvrement parfait pour fusionner les bordures */
+}
+
+/* 3. Assure que la bordure basse de l'en-tête touche directement la grille */
+.fc .fc-scrollgrid-section-header th {
+  border-bottom: 1px solid #94a3b8 !important; /* Garde une ligne propre sans vide */
+}
+
+/* 4. Correctif global d'alignement des tables de FullCalendar */
+.fc-scrollgrid-sync-table,
+.fc-col-header {
+  border-collapse: collapse !important;
+  margin-bottom: 0 !important;
+}
+
+/* ==========================================================================
+   ARRONDISSEMENT GLOBAL DU CALENDRIER (STYLE MODERNE)
+   ========================================================================== */
+
+/* 1. Applique l'arrondi et l'ombre portée sur le conteneur principal */
+.fc-view-harness {
+  border: 1px solid #cbd5e1 !important; /* Bordure extérieure nette */
+  border-radius: 16px !important;       /* Angle de l'arrondi (modifiable ex: 12px, 16px) */
+  overflow: hidden !important;          /* Coupe tout ce qui dépasse des angles */
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+
+/* 2. Supprime la double bordure globale pour éviter les conflits visuels */
+.fc .fc-scrollgrid {
+  border: none !important;
+}
+
+/* 3. Force les arrondis sur l'en-tête (Coins supérieurs gauche et droit) */
+.fc .fc-scroller-harness:first-child,
+.fc .fc-col-header th:first-child {
+  border-top-left-radius: 15px !important;
+}
+.fc .fc-col-header th:last-child {
+  border-top-right-radius: 15px !important;
+}
+
+/* 4. Force les arrondis sur le bas de la grille (Coins inférieurs gauche et droit) */
+.fc .fc-timegrid-slots tr:last-child td:first-child {
+  border-bottom-left-radius: 15px !important;
+}
+.fc .fc-timegrid-cols tr:last-child td:last-child {
+  border-bottom-right-radius: 15px !important;
+}
+
+/* Rend les blocs d'événements à l'intérieur du calendrier plus doux */
+.fc-timegrid-event {
+  border-radius: 8px !important;
+  padding: 2px 4px !important;
+}
+
+/* ==========================================================================
+   CORRECTIF : EMPILEMENT (Z-INDEX) NAVBAR VS CALENDRIER
+   ========================================================================== */
+
+/* 1. On limite l'en-tête et les barres de FullCalendar à un niveau bas */
+.fc-header-toolbar,
+.fc .fc-toolbar,
+.fc .fc-scrollgrid-section-sticky > th,
+.fc .fc-scrollgrid-section-sticky > td {
+  z-index: 10 !important; /* Niveau bas, suffisant pour le calendrier lui-même */
+}

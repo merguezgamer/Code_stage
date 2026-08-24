@@ -1,0 +1,112 @@
+.intranet-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.intranet-file-item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+.intranet-file-item:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+.intranet-file-icon {
+  color: #475569;
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  padding: 10px;
+  border-radius: 6px;
+}
+/* Style spécifique pour différencier la ligne vidéo au premier coup d\'œil */
+.intranet-item-video .intranet-file-icon {
+  color: #d93025; /* Rouge caméra */
+  background: #ffebee;
+}
+.intranet-file-details {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 15px;
+}
+.intranet-file-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.4;
+}
+.intranet-file-meta {
+  font-size: 0.85rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.intranet-file-badge {
+  background: #e2e8f0;
+  color: #334155;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.75rem;
+}
+.intranet-file-button {
+  display: inline-flex;
+  align-items: center;
+  background-color: #3caadd;
+  color: #ffffff !important;
+  padding: 8px 16px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  white-space: nowrap;
+}
+.intranet-file-button:hover,
+.intranet-file-button:focus {
+  background-color: #1e3c72;
+  color: #ffffff !important;
+}
+.intranet-file-button:focus {
+  outline: 3px solid #ff5722 !important;
+  outline-offset: 2px;
+}
+.intranet-file-empty {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  padding: 20px;
+  border-radius: 8px;
+  color: #64748b;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .intranet-file-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .intranet-file-icon {
+    display: none;
+  }
+  .intranet-file-action {
+    width: 100%;
+  }
+  .intranet-file-button {
+    display: block;
+    text-align: center;
+    width: 100%;
+  }
+}

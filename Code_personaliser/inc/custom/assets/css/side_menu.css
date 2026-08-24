@@ -1,0 +1,353 @@
+/* ===================================================
+   1. CONTENEURS GLOBAUX
+   =================================================== */
+.side-menu-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 20px 0;
+}
+
+.bottom-cards-wrapper,
+.intranet-menu-vertical-colored {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    /* Standardisation de l'espacement */
+}
+
+.bottom-cards-wrapper {
+    gap: 20px;
+}
+
+/* ===================================================
+   2. BOUTONS DU MENU VERTICAL
+   =================================================== */
+.menu-item-vertical-colored {
+    display: flex;
+    align-items: center; /* Aligne verticalement l'icône avec le bloc de texte */
+    text-decoration: none;
+    color: #ffffff;
+    padding: 10px 15px;
+    background-color: var(--menu-color);
+    border-radius: 6px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.menu-item-vertical-colored:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.menu-icon-vertical-colored {
+    font-size: 20px;
+    margin-right: 15px; /* Légèrement augmenté pour donner de l'air au bloc de texte */
+}
+
+/* 💡 Le secret est ici : on force ce conteneur à empiler son contenu */
+.menu-text-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Aligne les textes à gauche */
+}
+
+.menu-text-vertical-colored {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2; /* Évite un trop grand espace avec la description */
+}
+
+.menu_description {
+    font-size: 11px;
+    color: rgb(255, 255, 255); /* 💡 Remplacé #555 par un blanc transparent pour une meilleure lisibilité sur fond violet */
+    margin-top: 4px; /* Crée l'espace en dessous du titre au lieu de margin-left */
+    font-style: italic;
+}
+/* ===================================================
+   3. CARTES PROMOTIONNELLES (Styles Communs Magazine & Idées)
+   =================================================== */
+.promo-card {
+    display: block;
+    text-decoration: none;
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    position: relative;
+    text-align: center;
+}
+
+.promo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Typographie commune */
+.promo-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e3c72;
+}
+
+.promo-card p {
+    margin: 0 0 15px 0;
+    font-size: 13px;
+    color: #333;
+}
+
+/* Boutons communs */
+.promo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+
+
+/* ===================================================
+   4. STYLES SPÉCIFIQUES (Exceptions)
+   =================================================== */
+/* -- Carte Magazine -- */
+.magazine-card {
+    background: rgba(184, 184, 216, 0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    text-align: left;
+    /* Exception pour le magazine */
+}
+
+.magazine-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.magazine-image img {
+    width: 180px;
+    max-width: 100%;
+    transform: rotate(-6deg);
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    transition: transform 0.35s ease;
+}
+
+.magazine-card:hover .magazine-image img {
+    transform: rotate(0deg) scale(1.03);
+}
+
+.magazine-btn {
+    border: 1px solid rgba(122, 77, 240, 0.6);
+    color: #7a4df0;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.magazine-card:hover .magazine-btn {
+    background: #7a4df0;
+    color: white;
+}
+
+/* -- Carte Boîte à idées -- */
+.idea-card {
+    background: #ffeaa7;
+}
+
+.idea-icon {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.idea-button {
+    border: 2px solid #ff7b00;
+    color: #ff7b00;
+}
+
+/* NOUVEAU CODE : L'effet s'active UNIQUEMENT si le pointeur survole directement le bouton */
+.idea-button {
+    transition: background 0.25s ease, color 0.25s ease; /* Fluidité de l'effet */
+}
+
+.idea-button:hover {
+    background: #ff7b00 !important;
+    color: #fff !important;
+}
+
+/* ===================================================
+   5. RESPONSIVE MOBILE UNIQUE (Écrans < 768px)
+   =================================================== */
+@media (max-width: 1100px) {
+
+    /* 1. Menu : Grille globale */
+    .side-menu-wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .intranet-menu-vertical-colored {
+        display: contents;
+        /* Les enfants rejoignent la grille parent */
+    }
+    .menu-item-container {
+        grid-column: 1 / -1; 
+    }
+
+    /* Ajustement cosmétique pour la flèche en mode grille mobile */
+    .menu-item-vertical-colored .menu-arrow-vertical-colored {
+        margin-left: 0;
+        margin-top: 4px;
+    }
+
+    .menu-item-vertical-colored {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 12px 8px;
+    }
+
+    .menu-icon-vertical-colored {
+        margin: 0 0 6px 0;
+        font-size: 24px;
+    }
+
+    .menu-text-vertical-colored {
+        font-size: 12px;
+    }
+
+    /* 2. Cartes du bas : Sous-grille */
+    .bottom-cards-wrapper {
+        grid-column: 1 / -1;
+        /* Prend toute la largeur avant de se diviser */
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    /* 3. Version Minimaliste (Épuration) */
+    .promo-card p,
+    .promo-btn {
+        display: none !important;
+        /* Masque les textes et boutons */
+    }
+
+    .promo-card {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .promo-card h3 {
+        font-size: 13px;
+        margin-bottom: 8px;
+        line-height: 1.2;
+    }
+
+    /* Ajustements des icônes/images */
+    .magazine-inner {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .magazine-image img {
+        width: auto;
+        max-height: 80px;
+        transform: rotate(0deg);
+        /* Supprime l'inclinaison sur mobile */
+    }
+
+    .idea-icon {
+        font-size: 28px;
+        margin: 0;
+        color: #000000;
+    }
+    .menu_description {
+        display: none;
+        /* Masque les descriptions sur mobile pour alléger l'interface */
+    }
+    #vehiculesSubmenu { 
+        position: relative; /* 💡 Repasse en relative pour pousser le reste du menu vers le bas */
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 10;
+    }
+
+    /* On s'assure que le bouton "Véhicules" garde une direction en colonne, 
+       mais permette à la flèche de se caler proprement si besoin */
+    .menu-item-container .menu-item-vertical-colored {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+/* Conteneur principal */
+.menu-item-container {
+    position: relative;
+    width: 100%;
+}
+
+/* Style de la petite flèche indicative */
+.menu-arrow-vertical-colored {
+    margin-left: auto;
+    font-size: 10px;
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+}
+
+/* Rotation de la flèche quand le menu est ouvert */
+.menu-item-vertical-colored.is-open .menu-arrow-vertical-colored {
+    transform: rotate(180deg);
+}
+
+/* Le sous-menu (Caché par défaut) */
+.submenu-vertical-colored {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out; /* Animation d'ouverture fluide */
+    background: #f8fafc; /* Fond légèrement grisé pour détacher du bouton */
+    border-radius: 0 0 12px 12px; /* Arrondi uniquement en bas */
+    margin-top: -4px; /* Colle le sous-menu au bouton */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Classe déclenchée par le JavaScript pour ouvrir le menu */
+.submenu-vertical-colored.is-open {
+    max-height: 200px; /* Hauteur max suffisante pour contenir les 3 liens */
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    padding: 5px 0;
+}
+
+/* Liens du sous-menu */
+.submenu-item-vertical-colored {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: #4a5568;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+/* Effet au survol des options du sous-menu */
+.submenu-item-vertical-colored:hover {
+    background-color: #edf2f7;
+    color: var(--menu-color, #3caadd); /* Utilise la couleur du bouton principal */
+    padding-left: 24px; /* Petit effet de décalage au survol */
+}

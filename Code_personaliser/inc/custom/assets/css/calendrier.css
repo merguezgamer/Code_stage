@@ -1,0 +1,485 @@
+.event-calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 30px;
+    margin: 30px 0;
+    /* On enlève le align-items: stretch pour éviter les bugs de hauteur */
+}
+
+.calendar-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    /* Réduit de 25px à 15px */
+    gap: 10px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    font-size: 28px;
+    /* Réduit de 38px à 28px */
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.calendar-header button {
+    border: none;
+    background: #ffffff;
+    color: #1f2937;
+    padding: 8px 16px;
+    /* Réduit pour moins de hauteur */
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    /* Réduit pour rester discret */
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .05);
+    transition: .2s;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: 40px;
+    grid-auto-rows: minmax(50px, auto);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    gap: 0;
+}
+
+/* Ajustement des nombres de jours pour gagner de l'espace */
+.day-number {
+    font-size: 13px;
+    width: 24px;
+    height: 24px;
+    margin-left: 4px;
+    margin-top: 4px;
+}
+
+.day-name {
+    background: #9272B1;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.other-month {
+    background: #f8fafc;
+}
+
+.today {
+    background: #f1f5f9;
+}
+
+.today .day-number {
+    background: #3caadd;
+    color: white;
+}
+
+.day-number {
+    font-size: 15px;
+    font-weight: 700;
+    color: #475569;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-left: 6px;
+    margin-top: 4px;
+    position: relative;
+    z-index: 5;
+}
+
+.day {
+    min-height: 115px;
+    height: 100%;
+    background: white;
+    padding: 2px 0 10px 0;
+    position: relative;
+    box-shadow: inset -1px 0 0 #e2e8f0, inset 0 -1px 0 #e2e8f0;
+    transition: background-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.day.has-events {
+    cursor: pointer;
+}
+
+.day.has-events:hover {
+    background-color: #f8fafc;
+}
+
+.day.selected-day {
+    background-color: #eff6ff !important;
+    box-shadow: inset 0 0 0 2px #3caadd, inset -1px 0 0 #e2e8f0, inset 0 -1px 0 #e2e8f0;
+}
+
+.day-has-events-dot {
+    width: 5px;
+    height: 5px;
+    background-color: #94a3b8;
+    border-radius: 50%;
+    position: absolute;
+    top: 36px;
+    left: 19px;
+}
+
+.day.selected-day .day-has-events-dot {
+    background-color: #3caadd;
+}
+
+.day-events {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-grow: 1;
+}
+
+.event-bar,
+.event-spacer {
+    height: 6px;
+    flex-shrink: 0;
+}
+
+.event-spacer {
+    background: transparent;
+    pointer-events: none;
+}
+
+.event-bar {
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.event-bar.event-dashed {
+    height: 4px !important;
+    margin-top: 2px !important;
+    background-image: repeating-linear-gradient(90deg,
+            transparent,
+            transparent 4px,
+            #ffffff 4px,
+            #ffffff 8px) !important;
+    background-color: var(--dashed-fallback-color, #94a3b8);
+}
+
+.event-bar.event-dashed[style*="background-color"] {
+    --dashed-fallback-color: attr(style);
+}
+
+.event-start {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    margin-left: 4px;
+}
+
+.event-end {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    margin-right: 4px;
+}
+
+.event-single {
+    border-radius: 4px;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
+.event-middle {
+    border-radius: 0px;
+}
+
+.events-sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 600px;
+    /* On utilise height au lieu de max-height pour être strict */
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    overflow: scroll;
+    /* CRUCIAL : Tout ce qui dépasse est caché */
+}
+
+.events-sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.events-sidebar::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+.sidebar-header {
+    flex-shrink: 0;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 8px;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+    font-size: 20px;
+    /* Légèrement réduit */
+
+    color: #0f172a;
+}
+
+.reset-filter-btn {
+    background: #f1f5f9;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.reset-filter-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.no-events {
+    color: #64748b;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* Cartes d'événements plus fines */
+.event-card {
+    position: relative;
+    background-color: color-mix(in srgb, var(--event-accent-color) 7%, #ffffff);
+    border-left: 4px solid var(--event-accent-color);
+    /* Bordure légèrement plus fine */
+    padding: 10px 12px;
+    /* Réduction du padding */
+    margin-bottom: 10px;
+    border-radius: 0 10px 10px 0;
+    display: block;
+    text-decoration: none;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.02);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.event-card.card-dashed {
+    border-left-style: dashed !important;
+}
+
+.event-card h3 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    /* Taille réduite */
+    line-height: 1.3;
+    color: #1e293b;
+}
+
+.event-date {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--event-accent-color) 80%, #000000);
+}
+
+.date-icon {
+    font-size: 14px;
+}
+
+/* Interactivité hovers / Surlignages */
+.event-bar.highlighted {
+    transform: scaleY(1.4) !important;
+    filter: brightness(1.1) !important;
+    z-index: 99 !important;
+    opacity: 1 !important;
+}
+
+.event-bar.event-dashed.highlighted {
+    transform: scaleY(2.2) !important;
+}
+
+.event-card.highlighted {
+    transform: translateX(8px) !important;
+    background-color: color-mix(in srgb, var(--event-accent-color) 18%, #ffffff) !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12) !important;
+    opacity: 1 !important;
+}
+
+.event-bar.dimmed {
+    opacity: 0.15 !important;
+}
+
+.event-card.dimmed {
+    opacity: 0.3 !important;
+    filter: grayscale(40%) !important;
+}
+
+/* TOOLTIP PAR DEFAUT (ORDINATEUR) */
+.event-tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    width: 330px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .15);
+    opacity: 0;
+    transition: opacity .15s ease;
+}
+
+.event-tooltip.visible {
+    opacity: 1;
+}
+
+.event-tooltip-image {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+}
+
+.event-tooltip-content {
+    padding: 20px;
+}
+
+.event-tooltip-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.event-tooltip-date {
+    color: #3caadd;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.event-tooltip-desc {
+    color: #475569;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+/* COMPORTEMENT MOBILE (SURCHARGE) */
+@media(max-width:1100px) {
+    .event-calendar-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .events-sidebar {
+        height: 40vh;
+        overflow: scroll;
+    }
+
+.event-tooltip {
+    position: fixed !important; /* Capte les coordonnées clientX/Y de l'écran */
+    z-index: 99999 !important;  /* Passe au-dessus de tout l'intranet */
+    top: 0;                     /* Reset indispensable */
+    left: 0;                    /* Reset indispensable */
+    margin: 0 !important;
+    pointer-events: auto;
+    
+    /* Ton design */
+    width: 280px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.18);
+    border-radius: 12px;
+}
+
+    .event-tooltip.visible {
+        transform: translateY(0);
+    }
+
+    .event-tooltip-image {
+        height: 160px;
+    }
+
+    .event-tooltip-content {
+        padding: 18px;
+    }
+
+    .event-tooltip-title {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .event-tooltip-date {
+        font-size: 13px;
+        margin-bottom: 10px;
+    }
+
+    .event-tooltip-desc {
+        font-size: 13px;
+    }
+
+    .events-sidebar {
+        height: 50vh;
+    }
+}
+
+@media(max-width:700px) {
+    .calendar-header h2 {
+        font-size: 26px;
+    }
+
+    .calendar-grid {
+        grid-auto-rows: minmax(85px, auto);
+    }
+
+    .day {
+        min-height: 85px;
+    }
+
+    .day-has-events-dot {
+        top: 28px;
+        left: 16px;
+    }
+
+    .event-tooltip {
+        width: calc(100% - 20px);
+        left: 10px !important;
+        top: 70px !important;
+    }
+
+    #eventsList {
+        flex: 1;
+        /* Prend tout l'espace disponible */
+        overflow-y: auto;
+        /* Active le scroll */
+        min-height: 0;
+        /* CRUCIAL : permet à la liste de se comporter correctement dans le flex */
+        padding-right: 8px;
+    }
+
+    #eventsList::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    #eventsList::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+}

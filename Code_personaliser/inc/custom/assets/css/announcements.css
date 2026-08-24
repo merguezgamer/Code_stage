@@ -1,0 +1,467 @@
+/* ==========================================================================
+   1. CONTENEUR ET CARTES DE BASE
+   ========================================================================== */
+
+.petite-annonce-card-wrapper {
+    width: auto;
+    max-width: 900px;
+    margin: 24px auto;
+}
+
+.petite-annonce-card {
+    background: #ffffff;
+    border: 1px solid #e9edf4;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(25, 42, 70, 0.08);
+    overflow: hidden;
+}
+
+/* En-tête de la carte latérale */
+.card-header {
+    background: #f3f6ff;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #e6ebf7;
+}
+
+.card-icon {
+    font-size: 20px;
+    color: #2c3e50;
+}
+
+.card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: black;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. BADGES & TAGS DE CATEGORIES D'ANNONCES
+   ========================================================================== */
+
+.annonce-tag {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #3CAADD;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.annonce-tag--don {
+    background: #20c997;
+}
+
+.annonce-tag--covoiturage {
+    background: #4263eb;
+}
+
+.annonce-content {
+    background: #f8f9fd;
+    border: 1px solid #e5ebf7;
+    border-radius: 14px;
+    padding: 18px;
+    color: #344054;
+    line-height: 1.75;
+}
+
+/* ==========================================================================
+   3. APERCUS DE L'HISTORIQUE DES ANNONCES (LISTE)
+   ========================================================================== */
+
+.history-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.history-item {
+    position: relative; /* Permet de caler le bouton par rapport à la carte */
+    background: #f8f9fe;
+    border: 1px solid #e9edf7;
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover {
+    background: #f0f4ff;
+    border-color: #d1d9f0;
+    box-shadow: 0 12px 28px rgba(25, 42, 70, 0.12);
+    transform: translateY(-2px);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #5c6a95;
+}
+
+.history-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.history-type.don {
+    background: #20c997;
+}
+
+.history-type.covoiturage {
+    background: #4263eb;
+}
+
+.history-date {
+    color: #6e7ca0;
+}
+
+.history-item h4 {
+    margin: 0 0 6px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #3CAADD;
+}
+
+.history-item h4 a {
+    color: black;
+    text-decoration: none;
+}
+
+.history-item h4 a:hover {
+    color: #3248d9;
+}
+
+.history-location {
+    color: #6e7ca0;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.no-annonces {
+    color: #6e7ca0;
+    font-size: 14px;
+    text-align: center;
+    margin: 20px 0;
+    font-style: italic;
+}
+
+.archive-annonce-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255, 90, 95, 0.1);
+    color: #ff5a5f;
+    border: none;
+    padding: 3px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: sans-serif;
+}
+
+.archive-annonce-btn:hover {
+    background: #ff5a5f;
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   4. BOUTONS D'ACTIONS ET DE SOUMISSION
+   ========================================================================== */
+
+.annonce-button {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #3CAADD;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 5px;
+}
+
+.annonce-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 24px rgba(31, 42, 122, 0.18);
+}
+
+.button-icon {
+    font-size: 16px;
+}
+
+/* ==========================================================================
+   5. DIALOGUE MODALE (OVERLAY, RÈGLEMENT & FORMULAIRE)
+   ========================================================================== */
+
+.annonce-form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(16, 30, 80, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.annonce-form {
+    background: #ffffff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 880px; /* Élargi pour les 2 colonnes */
+    padding: 26px;
+    box-shadow: 0 16px 40px rgba(28, 44, 86, 0.16);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Layout en 2 colonnes */
+.annonce-form-layout {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* --- Colonne de gauche : Règlement --- */
+.annonce-rules-sidebar {
+    flex: 0 0 260px;
+    background: #f8fafe;
+    border: 1px solid #e5ebf7;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.annonce-rules-sidebar h3 {
+    margin: 0 0 14px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #3CAADD;
+    border-bottom: 2px solid #e5ebf7;
+    padding-bottom: 8px;
+}
+
+.rules-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+    color: #344054;
+}
+
+.rules-list li {
+    margin-bottom: 12px;
+    line-height: 1.45;
+    position: relative;
+    padding-left: 16px;
+}
+
+.rules-list li::before {
+    content: "•";
+    color: #3CAADD;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    font-size: 15px;
+}
+
+.rules-list strong {
+    color: #1b2546;
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* --- Colonne de droite : Formulaire principal --- */
+.annonce-form-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.annonce-form-main h2 {
+    margin: 0 0 18px 0;
+    font-size: 20px;
+    color: #3CAADD;
+    text-align: left;
+}
+
+#petiteAnnonceForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.annonce-form .form-group {
+    margin-bottom: 16px;
+}
+
+.annonce-form .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #344054;
+    font-weight: 600;
+}
+
+.annonce-form .form-group input,
+.annonce-form .form-group textarea,
+.annonce-form .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d7dee9;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #1b2546;
+    box-sizing: border-box;
+    background: #f8fafe;
+}
+
+.annonce-form .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Bouton Fermer (croix en haut à droite) */
+.close-form {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #6e7ca0;
+    z-index: 10;
+}
+
+.close-form:hover {
+    color: #3CAADD;
+}
+
+.submit-button {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 14px 16px;
+    background: #3CAADD;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.submit-button:hover {
+    background: #1e3c72;
+}
+
+/* Messages d'état de soumission (Succès, Erreur) */
+.form-message {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 14px;
+    display: none;
+}
+
+.form-message.success {
+    background: #d1e7dd;
+    color: #0f5132;
+    display: block;
+}
+
+.form-message.error {
+    background: #f8d7da;
+    color: #842029;
+    display: block;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE MOBILE
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .annonce-form-layout {
+        flex-direction: column;
+    }
+
+    .annonce-rules-sidebar {
+        flex: none;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    #petiteAnnonceForm {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1100px) {
+
+    /* On masque uniquement l'historique et le message "Aucune annonce" */
+    .history-items,
+    .no-annonces {
+        display: none !important;
+    }
+
+    /* On conserve le header */
+    .card-header {
+        display: flex;
+        padding: 16px;
+    }
+
+    /* Ajustement du contenu */
+    .card-content {
+        padding: 16px;
+    }
+
+    .card-title {
+        font-size: 16px;
+    }
+
+    .annonce-form {
+        padding: 20px;
+    }
+
+    .petite-annonce-card-wrapper {
+        padding-bottom: 10px;
+    }
+}

@@ -1,0 +1,241 @@
+/* ==========================================================================
+   CARROUSEL D'ACTUALITÉS INTERNES (SWIPER DESKTOP)
+   ========================================================================== */
+
+/* Structure globale du slider */
+.intranet-news-slider.swiper {
+    width: 100%;
+    position: relative;
+}
+
+.intranet-news-slider .swiper-slide {
+    margin-bottom: 24px;
+}
+
+/* Structure de la carte (Mode Horizontal - Desktop) */
+.horizontal-news-card {
+    display: flex;
+    flex-direction: row;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(30, 60, 114, 0.08);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    
+    /* Hauteur maîtrisée sur grand écran pour éviter l'effet trop haut */
+    height: 180px !important; 
+    
+    padding-left: 3%;
+    border-left: 5px solid #3caadd;
+    position: relative;
+}
+
+/* Effet Hover sur la carte */
+.horizontal-news-card:hover {
+    box-shadow: 0 8px 24px rgba(30, 60, 114, 0.15);
+    border-left-color: #1e3c72;
+}
+
+/* Bloc Image (Prend 40% de la largeur de la carte) */
+.news-card-image {
+    flex: 0 0 40%;
+    position: relative;
+    overflow: hidden;
+}
+
+.news-card-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.horizontal-news-card:hover .news-card-image img {
+    transform: scale(1.05);
+}
+
+/* Bloc Contenu Texte (Prend les 60% restants) */
+.news-card-content {
+    flex: 1;
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 10%;
+}
+
+/* Typographies de la carte */
+.news-card-date {
+    font-size: 11px;
+    color: #3caadd;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.news-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    color: #3caadd;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.horizontal-news-card:hover .news-card-title {
+    color: #1e3c72;
+}
+
+.news-card-excerpt {
+    font-size: 14px;
+    color: #666;
+    margin: 0;
+    line-height: 1.6;
+    display: -webkit-box;
+    line-clamp: 3; /* Limité à 3 lignes pour éviter les débordements sur desktop */
+    -webkit-line-clamp: 2; /* Limité à 2 lignes pour matcher la hauteur de 180px */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   CONTRÔLES ET NAVIGATION SWIPER (Desktop)
+   ========================================================================== */
+
+/* Pagination (Points) */
+.swiper-pagination {
+    position: relative !important;
+    margin-top: 10px;
+}
+
+.swiper-pagination-bullet {
+    width: 10px;
+    height: 10px;
+    background: #ddd;
+    opacity: 1;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+    background: #3caadd;
+    width: 28px;
+    border-radius: 5px;
+}
+
+/* Flèches de Navigation */
+.swiper-button-prev,
+.swiper-button-next {
+    width: 44px;
+    height: 44px;
+    background: #f5f5f5;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    color: #1e3c72;
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 10;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    background: #3caadd;
+    color: white;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Bouton du bas (Voir toutes les actualités) */
+.carousel-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* ==========================================================================
+   RESPONSIVE : GRILLE FIXE 2X2 (Écrans < 1000px)
+   ========================================================================== */
+@media (max-width: 999px) {
+    
+    /* On neutralise Swiper pour laisser la grille s'afficher */
+    .intranet-news-slider.swiper {
+        overflow: visible !important;
+    }
+    
+    /* Transformation du wrapper en grille à 2 colonnes */
+    .intranet-news-slider .swiper-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important; 
+        gap: 16px !important;
+        transform: none !important; /* Coupe le défilement JS translation */
+    }
+
+    /* Reset des slides pour la grille */
+    .intranet-news-slider .swiper-slide {
+        width: 100% !important;
+        margin-right: 0 !important;
+        height: auto !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* Transformation de la carte en mode Vertical */
+    .horizontal-news-card {
+        flex-direction: column !important; 
+        height: 100% !important; /* S'adapte à la hauteur de la grille */
+        border-left: none !important;
+        border-top: 5px solid #3caadd !important;
+        padding-left: 0 !important;
+    }
+    
+    .horizontal-news-card:hover {
+        border-top-color: #1e3c72 !important;
+    }
+    
+    /* Image en haut sur mobile */
+    .news-card-image {
+        flex: none !important;
+        width: 100% !important;
+        height: 140px !important;
+    }
+    
+    /* Ajustement des textes sur mobile */
+    .news-card-content {
+        padding: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    .news-card-title {
+        font-size: 14px !important;
+        margin: 0 0 8px 0 !important;
+    }
+
+    .news-card-date {
+        font-size: 10px !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* Masquage de l'extrait sur mobile pour garder les cartes compactes */
+    .news-card-excerpt {
+        display: none !important;
+    }
+
+    /* Masquage des contrôles Swiper devenus inutiles */
+    .swiper-pagination,
+    .swiper-button-prev,
+    .swiper-button-next {
+        display: none !important;
+    }
+}

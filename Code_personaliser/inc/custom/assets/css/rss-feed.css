@@ -1,0 +1,136 @@
+/* ==========================================================================
+   1. STRUCTURATION DU LECTEUR RSS (FLUX RSS)
+   ========================================================================== */
+
+.rss-ui {
+    max-width: auto;
+    margin: auto;
+}
+.rss-ui__header{
+
+display: flex;
+justify-content: space-between;
+align-items: center;
+width: 100%;
+}
+
+.rss-ui__header h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #111827;
+}
+
+.rss-ui__list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ==========================================================================
+   2. CARTES D'ACTUALITÉS (GLASSMORPHISME & OMBRES PREMIUM)
+   ========================================================================== */
+
+.rss-ui__link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.rss-ui__item {
+    display: flex;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transition: all 0.25s ease;
+}
+
+.rss-ui__item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================================================
+   3. CADRAGE ET ZOOM DE L'IMAGE
+   ========================================================================== */
+
+.rss-ui__img {
+    width: 240px;
+    min-width: 240px;
+    height: 160px;
+    display: block;
+    overflow: hidden;
+    background: #e5e7eb;
+}
+
+.rss-ui__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.rss-ui__item:hover .rss-ui__img img {
+    transform: scale(1.05);
+}
+
+/* ==========================================================================
+   4. METADONNÉES, TITRE ET EXTRAIT DE L'ACTUALITÉ
+   ========================================================================== */
+
+.rss-ui__content {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.rss-ui__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.rss-ui__date {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.rss-ui__excerpt {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.5;
+}
+
+.obc-btn.obc-btn-primary {
+    color: white;
+    text-decoration: none;
+    background-color: #3caadd;
+}
+
+.obc-btn.obc-btn-primary:hover {
+    background-color: #1e3c72;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE MOBILE ET TABLETTE (EMPILE L'IMAGE AU DESSUS)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .rss-ui__link {
+        flex-direction: column;
+    }
+    .rss-ui__img {
+        width: 100%;
+        height: 200px;
+        min-width: 0;
+    }
+}

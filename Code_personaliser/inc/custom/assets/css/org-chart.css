@@ -1,0 +1,352 @@
+/* ==========================================================================
+   1. STRUCTURE DU CONTENEUR ET CONTROLES
+   ========================================================================== */
+
+.org7-wrap {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#org7Stage {
+    position: relative;
+    width: 100%;
+    height: var(--stage-h, 700px);
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+}
+
+#org7Scene {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+#org7Svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.org7-controls {
+    margin-bottom: 15px;
+}
+
+.org7-search-wrap input {
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   2. TRACÉ DES LIGNES EN TEMPS RÉEL (SVG)
+   ========================================================================== */
+
+.org7-line {
+    stroke-width: 2px;
+    stroke-linecap: round;
+    opacity: 0;
+    stroke-dasharray: var(--ll, 200px);
+    stroke-dashoffset: var(--ll, 200px);
+    transition: stroke-dashoffset 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease;
+}
+
+.org7-line.drawn {
+    opacity: 0.8;
+    stroke-dashoffset: 0;
+}
+
+/* ==========================================================================
+   3. COMPOSANTS BULLES ET COMPORTEMENT D'EMPILEMENT TEXTE
+   ========================================================================== */
+
+/* Base commune et gestion absolue de la structure de responsive interne du texte */
+.org7-core, 
+.org7-node, 
+.org7-parent-badge {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;       /* Force l'empilement vertical si multi-mots */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    user-select: none;
+    hyphens: none !important;
+    white-space: normal !important; /* Autorise le retour à la ligne natif */
+    overflow-wrap: break-word;     /* Coupe les mots si ultra-long */
+    word-break: break-word;
+}
+
+/* ── LE PÔLE CENTRAL (MAIRIE) ── */
+.org7-core {
+    top: 50%;
+    left: 50%;
+    width: 130px;
+    height: 130px;
+    background: #1a3c6e;
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(26, 60, 110, 0.25);
+    border: 3px solid #ffffff;
+    z-index: 10; 
+    transform: translate(-50%, -50%) scale(1);
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.45s ease, box-shadow 0.3s ease;
+}
+
+.org7-core-main {
+    font-size: 11px;
+    line-height: 1.2;
+    padding: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.org7-back-badge {
+    font-size: 9px; 
+    opacity: 0.85; 
+    background: rgba(255,255,255,0.2); 
+    padding: 2px 5px; 
+    border-radius: 4px; 
+    display: inline-block; 
+    margin-top: 4px;
+}
+
+.org7-core-child {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ── LES BULLES SERVICES ET AGENTS (COURONNE) ── */
+.org7-node {
+    width: 52px;
+    height: 52px;
+    background: #ffffff;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    z-index: 5; 
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, box-shadow 0.2s ease;
+}
+
+.org7-node.pop {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+.org7-node:hover {
+    z-index: 12;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transform: translate(-50%, -50%) scale(1.22);
+}
+
+/* Initiales par défaut (vue globale) */
+.org7-ini {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    pointer-events: none;
+    line-height: 1;
+}
+
+/* Bulle Service */
+.org7-node--service {
+    color: #ffffff; 
+}
+
+/* Bulle Agent */
+.org7-node--agent {
+    background: #ffffff;
+    color: #1e293b; 
+    border-width: 3px;
+}
+
+/* Formatage du texte complet après zoom (Voyage aller) */
+.org7-ini-scaled {
+    font-size: 4px; /* Très petit pour compenser l'effet "scale(2.5)" de l'animation */
+    line-height: 1.1;
+    padding: 2px;
+    font-weight: 700;
+    display: block;
+    max-width: 95%;
+}
+
+/* ── BOUTON RETOUR PÉRIPHÉRIQUE (RECHERCHE) ── */
+.org7-parent-badge {
+    width: 125px;  
+    height: 125px; 
+    background: #1a3c6e;
+    color: #ffffff;
+    padding: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 6px 20px rgba(26, 60, 110, 0.2);
+    z-index: 3; 
+    transform: translate(-50%, -50%) scale(0);
+    will-change: transform, opacity;
+    transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.45s ease, box-shadow 0.2s ease;
+}
+
+.org7-parent-badge.pop { transform: translate(-50%, -50%) scale(1); }
+.org7-parent-badge:hover { transform: translate(-50%, -50%) scale(1.05); }
+
+.org7-parent-back-lbl {
+    margin-top: 4px;
+    font-size: 9px;
+    opacity: 0.75;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 2px 6px;
+    border-radius: 8px;
+}
+
+/* ==========================================================================
+   4. INTERFACES COMPLÉMENTAIRES (TOOLTIP, LISTES DU BAS)
+   ========================================================================== */
+
+#org7Tooltip {
+    position: fixed;
+    z-index: 9999;
+    padding: 6px 12px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 6px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -130%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.15s ease;
+    white-space: nowrap;
+}
+#org7Tooltip.visible { opacity: 1; }
+
+.org7-bottom {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.org7-panel {
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    max-height: 380px;
+    overflow-y: auto;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.org7-panel h3 {
+    margin: 0;
+    padding: 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Éléments de la liste gauche (Services) */
+.org7-srv-item {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 13px;
+    color: #334155;
+    transition: background 0.2s ease;
+}
+.org7-srv-item:hover, .org7-srv-item.active { background: #eef6ff; font-weight: 600; }
+.org7-srv-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* Éléments de la liste droite (Agents) */
+#org7AgentList { padding: 8px; }
+
+.org7-agent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    background: #f8fafc;
+    border-left: 4px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.org7-agent-row:hover, .org7-agent-row.focused { background: #eef6ff; }
+.org7-agent-row.focused { border-left-color: #22c55e; background: #f0fdf4; }
+
+.org7-agent-left { display: flex; align-items: center; gap: 12px; }
+.org7-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.org7-agent-name { font-weight: 600; color: #1e293b; font-size: 13px; }
+.org7-agent-contacts a { color: #64748b; text-decoration: none; font-size: 12px; }
+.org7-agent-contacts a:hover { color: #1a3c6e; text-decoration: underline; }
+
+.org7-empty {
+    text-align: center;
+    padding: 40px;
+    color: #94a3b8;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* 1. SURVOL : Effet de survol léger (bulle du haut) */
+.org7-node--agent.hovered {
+    transform: translate(-50%, -50%) scale(1.2) !important;
+    box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px #0284c7 !important;
+    z-index: 25 !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+/* 2. CLIC / FOCUS : Force le gros zoom, MÊME si la souris survole encore */
+.org7-node--agent.focused, 
+.org7-node--agent.focused.hovered {
+    transform: translate(-50%, -50%) scale(1.45) !important; /* Zoom plus prononcé */
+    box-shadow: 0 0 0 6px #ffffff, 0 0 0 12px #3b82f6, 0 20px 25px -5px rgba(0, 0, 0, 0.35) !important;
+    z-index: 99 !important; /* Passe au-dessus absolument tout le monde */
+    /* Effet de rebond (彈性) pour rendre le clic vivant */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease !important;
+}
+
+/* 3. Effet miroir de la liste au survol */
+.org7-agent-row.hovered {
+    background: #eef6ff !important;
+    border-left: 4px solid #0284c7 !important;
+}
+
+/* 4. Style persistant de la ligne sélectionnée en bas après le clic */
+.org7-agent-row.focused {
+    background: #e0f2fe !important;
+    border-left: 4px solid #3b82f6 !important;
+}
